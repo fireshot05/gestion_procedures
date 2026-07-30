@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestion.vue.MainController"
+      style="-fx-background-color: #0d0d1a; -fx-padding: 15;">
+
+    <Label text="📋 Gestion des Procédures"
+           styleClass="page-title"/>
+
+    <fx:define>
+        <TableView fx:id="tableProcedures">
+            <columns>
+                <TableColumn fx:id="colNom" text="Nom" prefWidth="150"/>
+                <TableColumn fx:id="colDescription" text="Description" prefWidth="180"/>
+                <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="110"/>
+                <TableColumn fx:id="colDate" text="Date Création" prefWidth="100"/>
+                <TableColumn fx:id="colDateModif" text="Modifié le" prefWidth="140"/>
+                <TableColumn fx:id="colPieceJointe" text="Fichier" prefWidth="80"/>
+            </columns>
+        </TableView>
+        <TableView fx:id="tableCategories">
+            <columns>
+                <TableColumn fx:id="colCatNom" text="Nom" prefWidth="150"/>
+                <TableColumn fx:id="colCatDescription" text="Description" prefWidth="250"/>
+                <TableColumn fx:id="colCatDateModif" text="Modifié le" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </fx:define>
+
+    <!-- ===== ONGLETS ===== -->
+    <TabPane style="-fx-background-color: transparent;">
+        <!-- ===== ONGLET PROCÉDURES ===== -->
+        <Tab text="📄 Procédures" closable="false">
+            <HBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-padding: 10 0 0 0;">
+                <!-- Formulaire Procédure -->
+                <VBox spacing="10" styleClass="vbox-dark" minWidth="300">
+                    <Label text="✏️ Nouvelle Procédure" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e0e0e0;"/>
+                    <TextField fx:id="champNom" promptText="Nom de la procédure*"/>
+                    <TextArea fx:id="champDescription" promptText="Description" prefRowCount="3"/>
+                    <HBox spacing="5">
+                        <TextField fx:id="champLien" promptText="Lien du fichier" HBox.hgrow="ALWAYS"/>
+                        <Button text="📂 Choisir..." onAction="#actionChoisirFichier" styleClass="btn-choisir"/>
+                        <Button text="👁️ Ouvrir" onAction="#actionOuvrirFichierForm" styleClass="btn-ouvrir"/>
+                    </HBox>
+
+                    <Label text="Catégorie" style="-fx-font-weight: bold; -fx-text-fill: #c8d6e5; -fx-font-size: 13px;"/>
+                    <ComboBox fx:id="comboCategorie" promptText="Sélectionner une catégorie"/>
+
+                    <HBox spacing="5">
+                        <Button text="➕ Ajouter" onAction="#actionAjouter" styleClass="btn-ajouter"/>
+                        <Button text="✏️ Modifier" onAction="#actionModifier" styleClass="btn-modifier"/>
+                        <Button text="🗑️ Supprimer" onAction="#actionSupprimer" styleClass="btn-supprimer"/>
+                    </HBox>
+                    <Button text="🔄 Vider" onAction="#actionVider" styleClass="btn-vider"/>
+                    <Label fx:id="labelStatut" styleClass="label-statut"/>
+                </VBox>
+
+                <!-- Tableau Procédures -->
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="📋 Liste des procédures" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e0e0e0;"/>
+                    <TextField fx:id="champRecherche" promptText="🔍 Rechercher..." style="-fx-padding: 8; -fx-background-color: #0d1b3e; -fx-text-fill: #e8e8e8; -fx-border-color: #2a3a5c; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+                    <Pagination fx:id="paginationProcedures" VBox.vgrow="ALWAYS"/>
+                    <Label fx:id="labelTotal" style="-fx-font-weight: bold; -fx-text-fill: #b8c6db;"/>
+                </VBox>
+            </HBox>
+        </Tab>
+
+        <!-- ===== ONGLET CATÉGORIES ===== -->
+        <Tab text="📂 Catégories" closable="false">
+            <HBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-padding: 10 0 0 0;">
+                <!-- Formulaire Catégorie -->
+                <VBox spacing="10" styleClass="vbox-dark" minWidth="300">
+                    <Label text="✏️ Nouvelle Catégorie" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e0e0e0;"/>
+                    <TextField fx:id="champCatNom" promptText="Nom de la catégorie*"/>
+                    <TextField fx:id="champCatDescription" promptText="Description"/>
+                    <HBox spacing="5">
+                        <Button text="➕ Ajouter" onAction="#actionAjouterCategorie" styleClass="btn-ajouter"/>
+                        <Button text="✏️ Modifier" onAction="#actionModifierCategorie" styleClass="btn-modifier"/>
+                        <Button text="🗑️ Supprimer" onAction="#actionSupprimerCategorie" styleClass="btn-supprimer"/>
+                    </HBox>
+                    <Button text="🔄 Vider" onAction="#actionViderCategorie" styleClass="btn-vider"/>
+                    <Label fx:id="labelStatutCategorie" styleClass="label-statut"/>
+                </VBox>
+
+                <!-- Tableau Catégories -->
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="📋 Liste des catégories" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e0e0e0;"/>
+                    <TextField fx:id="champCatRecherche" promptText="🔍 Rechercher une catégorie..." style="-fx-padding: 8; -fx-background-color: #0d1b3e; -fx-text-fill: #e8e8e8; -fx-border-color: #2a3a5c; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+                    <Pagination fx:id="paginationCategories" VBox.vgrow="ALWAYS"/>
+                    <Label fx:id="labelTotalCategories" style="-fx-font-weight: bold; -fx-text-fill: #b8c6db;"/>
+                </VBox>
+            </HBox>
+        </Tab>
+    </TabPane>
+</VBox>
